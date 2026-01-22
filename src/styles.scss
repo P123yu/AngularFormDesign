@@ -1,0 +1,58 @@
+/* Import Tailwind first */
+@use 'tailwindcss';
+
+
+
+body {
+  height: 100%;
+  margin: 0;
+  font-family: Roboto, 'Helvetica Neue', sans-serif;
+  background-color: #f8fafc; /* Slate-50 */
+}
+
+/* --- CRITICAL FIXES FOR TAILWIND + MATERIAL CONFLICT --- */
+
+// /* 
+//    Fix 1: Remove the default border Tailwind adds to inputs.
+//    Angular Material handles the border via the container, not the input element itself.
+// */
+// input.mat-mdc-input-element,
+// textarea.mat-mdc-input-element {
+//   border: none !important;
+//   box-shadow: none !important;
+//   padding: 0 !important; /* Material handles padding */
+// }
+
+/* 
+   Fix 2: Ensure the Outline Notch (the gap for the label) is visible.
+   (You had code here previously that set this to 'hidden' - do NOT do that)
+*/
+.mdc-notched-outline__notch {
+  border-right: none; /* Standard Material Fix */
+}
+
+/* --- DRAG AND DROP STYLES --- */
+
+.cdk-drag-preview {
+  @apply bg-white rounded-lg shadow-xl border border-blue-500 opacity-90 p-4;
+  box-sizing: border-box;
+  pointer-events: none;
+  z-index: 1000 !important;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.cdk-drag-placeholder {
+  @apply bg-slate-100 border-2 border-dashed border-blue-300 rounded-lg opacity-60;
+  min-height: 80px;
+  transition: transform 250ms cubic-bezier(0, 0, 0.2, 1);
+}
+
+.cdk-drop-list-dragging .cdk-drag {
+  transition: transform 250ms cubic-bezier(0, 0, 0.2, 1);
+}
+
+.cdk-drag-animating {
+  transition: transform 250ms cubic-bezier(0, 0, 0.2, 1);
+}
