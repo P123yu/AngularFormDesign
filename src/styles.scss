@@ -1,8 +1,6 @@
 /* Import Tailwind first */
 @use 'tailwindcss';
 
-
-
 body {
   height: 100%;
   margin: 0;
@@ -12,16 +10,83 @@ body {
 
 /* --- CRITICAL FIXES FOR TAILWIND + MATERIAL CONFLICT --- */
 
-// /* 
+/* ==============================================
+   FIX: DROPDOWN & MENU BACKGROUNDS
+   ============================================== */
+
+/* 1. Force the Dropdown Panel to be White */
+.mat-mdc-select-panel {
+  background-color: white !important;
+  border-radius: 8px !important;
+  box-shadow:
+    0 10px 15px -3px rgba(0, 0, 0, 0.1),
+    0 4px 6px -2px rgba(0, 0, 0, 0.05) !important; /* Nice shadow */
+}
+
+/* 2. Ensure Options are White */
+.mat-mdc-option {
+  background-color: white !important;
+  color: #1e293b !important; /* Slate-800 text */
+}
+
+/* 3. Fix Hover Color for Options */
+.mat-mdc-option:hover {
+  background-color: #f1f5f9 !important; /* Slate-100 hover */
+}
+
+/* 4. Fix Selected Option Color */
+.mat-mdc-option.mdc-list-item--selected:not(.mdc-list-item--disabled) {
+  background-color: #e0f2fe !important; /* Light Blue selected */
+  color: #0284c7 !important; /* Blue Text */
+}
+
+
+
+
+/* ==============================================
+   FIX: DATE PICKER BACKGROUND
+   ============================================== */
+
+/* 1. Force the Datepicker Popup to be solid White */
+.mat-datepicker-content {
+  background-color: white !important;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.15), 0 8px 10px -6px rgba(0, 0, 0, 0.1) !important;
+  border-radius: 12px !important;
+}
+
+/* 2. Ensure the internal Calendar is also White */
+.mat-calendar {
+  background-color: white !important; 
+}
+
+/* 3. Make the Header text clearly visible */
+.mat-calendar-table-header th {
+  color: #64748b !important; /* Slate-500 */
+}
+
+/* 4. Fix the body text color so numbers are visible */
+.mat-calendar-body-cell-content {
+  color: #1e293b !important; /* Slate-800 */
+}
+
+/* 5. Style the selected date (Blue circle) */
+.mat-calendar-body-selected {
+  background-color: #0f6cbd !important; /* Your Theme Blue */
+  color: white !important;
+}
+
+
+
+// /*
 //    Fix 1: Remove the default border Tailwind adds to inputs.
 //    Angular Material handles the border via the container, not the input element itself.
 // */
-// input.mat-mdc-input-element,
-// textarea.mat-mdc-input-element {
-//   border: none !important;
-//   box-shadow: none !important;
-//   padding: 0 !important; /* Material handles padding */
-// }
+input.mat-mdc-input-element,
+textarea.mat-mdc-input-element {
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important; /* Material handles padding */
+}
 
 /* 
    Fix 2: Ensure the Outline Notch (the gap for the label) is visible.

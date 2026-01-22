@@ -8,29 +8,15 @@ import { FormField } from '../../models';
   standalone: true,
   imports: [MatFormFieldModule, MatInputModule],
   template: `
-    <!-- 
-      w-full: Ensures the mat-form-field takes full width of the host 
-      appearance="outline": Matches the clean look in your image
-    -->
-    <!-- 'w-full' lets Tailwind handle the width, 'appearance=outline' handles the style -->
     <mat-form-field class="w-full" appearance="outline">
       <mat-label>{{ field().label }}</mat-label>
-      <input matInput [required]="field().required" [placeholder]="field().placeholder || ''" />
+      <input matInput 
+             [type]="field().inputType || 'text'" 
+             [required]="field().required" 
+             [placeholder]="field().placeholder || ''">
     </mat-form-field>
   `,
-  styles: [
-    `
-      /* 
-       CRITICAL FIX: 
-       By default, custom components are 'inline'. 
-       This forces the component to be a block element and take 100% width.
-    */
-      :host {
-        display: block;
-        width: 100%;
-      }
-    `,
-  ],
+  styles: [`:host { display: block; width: 100%; }`]
 })
 export class TextFieldComponent {
   field = input.required<FormField>();
